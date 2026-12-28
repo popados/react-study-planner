@@ -7,7 +7,7 @@ import { Providers } from '@/app/providers'
 import { AppHeader } from '@/features/app-shell/AppHeader'
 import { AppNav } from '@/features/app-shell/AppNav'
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? 'Flashcards'
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'Flashcards' // || : an empty value (e.g. unset in hPanel) falls back too
 
 export const metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },

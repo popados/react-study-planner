@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? 'Flashcards'
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'Flashcards' // || : an empty value (e.g. unset in hPanel) falls back too
 
 // On every page: the app name (no logo yet, so set in serif).
 export function AppHeader() {
