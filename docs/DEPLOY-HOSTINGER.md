@@ -32,14 +32,14 @@ Every push to the chosen branch redeploys automatically.
 
 ## Build settings
 
-| Setting          | Value                                            |
-| ---------------- | ------------------------------------------------ |
-| Framework preset | Next.js                                          |
-| Root directory   | `/` (or empty)                                   |
-| Node.js version  | 22 (24 also works; the app needs 22.12 or newer) |
-| Package manager  | npm (detected from `package-lock.json`)          |
-| Build script     | `build`                                          |
-| Output directory | `.next`                                          |
+| Setting          | Value                                                       |
+| ---------------- | ----------------------------------------------------------- |
+| Framework preset | Next.js                                                     |
+| Root directory   | `/` (or empty)                                              |
+| Node.js version  | 24 (the newest Hostinger offers; the app needs 24 or newer) |
+| Package manager  | npm (detected from `package-lock.json`)                     |
+| Build script     | `build`                                                     |
+| Output directory | `.next`                                                     |
 
 There is no start command to set. `next.config.mjs` already uses `output: 'standalone'`
 and must stay a plain object (not a function), because Hostinger edits it before building.
