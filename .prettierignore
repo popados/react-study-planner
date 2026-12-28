@@ -1,0 +1,9 @@
+.next
+out
+build
+coverage
+node_modules
+package-lock.json
+next-env.d.ts
+# Design system docs are copied verbatim from the source system
+docs/design-system
