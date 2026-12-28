@@ -2,20 +2,21 @@
   "version": 1,
   "files": {
     "docs\\DEPLOY-HOSTINGER.md": {
-      "content_hash": "sha256:7c18a15645a4ac54",
+      "content_hash": "sha256:0f9c7fd258186931",
       "headings": [
         "Deploying to Hostinger",
         "Before you start",
         "Option A: deploy from GitHub (recommended)",
         "Option B: upload an archive",
         "Build settings",
+        "Troubleshooting",
         "Environment variables",
         "What to expect",
         "Connecting a domain"
       ],
       "outgoing": [],
       "frontmatter_deps": [],
-      "last_indexed": "2026-12-28T21:17:39.419006+00:00"
+      "last_indexed": "2026-12-28T22:06:01.890061+00:00"
     }
   }
 }

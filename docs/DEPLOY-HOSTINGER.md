@@ -10,7 +10,7 @@ since the app counts as one website.
 - Lint, tests and a production build pass locally:
   `npm run lint && npm run format:check && npm test && npm run build`
 - Optional: `npm start` runs the production build the way Hostinger does
-  (`.next/standalone/server.js` on http://localhost:3000).
+  (`.next/standalone/server.js` on <http://localhost:3000>).
 
 ## Option A: deploy from GitHub (recommended)
 
@@ -43,6 +43,19 @@ Every push to the chosen branch redeploys automatically.
 
 There is no start command to set. `next.config.mjs` already uses `output: 'standalone'`
 and must stay a plain object (not a function), because Hostinger edits it before building.
+
+The `build` script is `next build --webpack`, not plain `next build`: keep it that way
+(see Troubleshooting).
+
+## Troubleshooting
+
+**"Node.js worker processes could not connect to Turbopack … connect ECONNREFUSED 127.0.0.1"**
+during the build. Turbopack runs PostCSS (Tailwind) in child processes that connect to it
+over a local socket, and Hostinger's build sandbox blocks that. The fix is already in
+place: production builds use webpack (`"build": "next build --webpack"`). If you see this
+error, check that the build script still has `--webpack` and that hPanel's **Build
+script** is `build`. (The error's other suggestion, `turbopackPluginRuntimeStrategy:
+'workerThreads'`, does not help here: Next.js switches it off on Node 24.13.1 and newer.)
 
 ## Environment variables
 
