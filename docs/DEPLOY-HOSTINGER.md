@@ -44,18 +44,21 @@ Every push to the chosen branch redeploys automatically.
 There is no start command to set. `next.config.mjs` already uses `output: 'standalone'`
 and must stay a plain object (not a function), because Hostinger edits it before building.
 
-The `build` script is `next build --webpack`, not plain `next build`: keep it that way
-(see Troubleshooting).
+Keep `experimental.turbopackPluginRuntimeStrategy: 'forceWorkerThreads'` in
+`next.config.mjs` (see Troubleshooting).
 
 ## Troubleshooting
 
 **"Node.js worker processes could not connect to Turbopack … connect ECONNREFUSED 127.0.0.1"**
-during the build. Turbopack runs PostCSS (Tailwind) in child processes that connect to it
-over a local socket, and Hostinger's build sandbox blocks that. The fix is already in
-place: production builds use webpack (`"build": "next build --webpack"`). If you see this
-error, check that the build script still has `--webpack` and that hPanel's **Build
-script** is `build`. (The error's other suggestion, `turbopackPluginRuntimeStrategy:
-'workerThreads'`, does not help here: Next.js switches it off on Node 24.13.1 and newer.)
+during the build. Hostinger builds with `next build`, which uses Turbopack. By default
+Turbopack runs PostCSS (Tailwind) in child processes that connect back to it over a local
+socket, and Hostinger's build sandbox blocks that. Changing the npm `build` script (for
+example adding `--webpack`) does not help, because Hostinger does not run it as written.
+The fix is in `next.config.mjs`: `turbopackPluginRuntimeStrategy: 'forceWorkerThreads'`
+runs PostCSS in worker threads, which need no socket. Plain `'workerThreads'` is not
+enough: Next.js turns it off on Node 24.13.1 and newer, because of a Node crash with native
+add-ons such as `fsevents`, which only exists on macOS. If you see this error, check that
+the setting is still there.
 
 ## Environment variables
 
